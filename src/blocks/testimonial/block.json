@@ -1,0 +1,55 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "wpgb/testimonial",
+    "version": "1.0.0",
+    "title": "Testimonial",
+    "category": "wpgb",
+    "description": "Display a customer testimonial with quote, author name, role, and avatar.",
+    "keywords": ["testimonial", "quote", "review", "customer"],
+    "textdomain": "wpgb",
+    "attributes": {
+        "quote": {
+            "type": "string",
+            "source": "html",
+            "selector": "blockquote p",
+            "default": "This product changed everything for us."
+        },
+        "authorName": {
+            "type": "string",
+            "default": "Jane Doe"
+        },
+        "authorRole": {
+            "type": "string",
+            "default": "CEO, Example Corp"
+        },
+        "avatarId": {
+            "type": "number"
+        },
+        "avatarUrl": {
+            "type": "string",
+            "format": "uri"
+        },
+        "rating": {
+            "type": "number",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 5
+        },
+        "layout": {
+            "type": "string",
+            "default": "card",
+            "enum": ["card", "minimal", "centered"]
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": ["wide"],
+        "color": {
+            "background": true,
+            "text": true
+        }
+    },
+    "style": "file:./style.css",
+    "render": "file:./render.php"
+}

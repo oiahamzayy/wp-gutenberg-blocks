@@ -1,0 +1,68 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "wpgb/cta-banner",
+    "version": "1.0.0",
+    "title": "CTA Banner",
+    "category": "wpgb",
+    "description": "A call-to-action banner with a heading, subheading, and customizable button. Fully style-controllable from the editor.",
+    "keywords": ["cta", "banner", "call to action", "button"],
+    "textdomain": "wpgb",
+    "attributes": {
+        "heading": {
+            "type": "string",
+            "source": "html",
+            "selector": ".wpgb-cta__heading",
+            "default": "Ready to get started?"
+        },
+        "subheading": {
+            "type": "string",
+            "source": "html",
+            "selector": ".wpgb-cta__subheading",
+            "default": "Join thousands of happy customers."
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Get Started"
+        },
+        "buttonUrl": {
+            "type": "string",
+            "format": "uri",
+            "default": "#"
+        },
+        "buttonTarget": {
+            "type": "string",
+            "default": "_self",
+            "enum": ["_self", "_blank"]
+        },
+        "backgroundColor": {
+            "type": "string",
+            "default": "#0073aa"
+        },
+        "textColor": {
+            "type": "string",
+            "default": "#ffffff"
+        },
+        "alignment": {
+            "type": "string",
+            "default": "center",
+            "enum": ["left", "center", "right"]
+        }
+    },
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"],
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "color": {
+            "background": true,
+            "text": true,
+            "gradients": true
+        }
+    },
+    "style": "file:./style.css",
+    "editorStyle": "file:./editor.css",
+    "render": "file:./render.php"
+}
